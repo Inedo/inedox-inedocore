@@ -12,6 +12,7 @@ internal sealed class NovellLdapClient : LdapClient
     public override Task ConnectAsync(string server, int? port, bool ldaps, bool bypassSslCertificate)
     {
         this.connection = new LdapConnection();
+        this.connection.SearchConstraints.ReferralFollowing = true;
         if (ldaps)
         {
             this.connection.SecureSocketLayer = true;
