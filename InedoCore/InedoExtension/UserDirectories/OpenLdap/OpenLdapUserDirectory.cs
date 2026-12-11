@@ -160,6 +160,9 @@ public sealed partial class OpenLdapUserDirectory : UserDirectory
 
     public override async Task<IUserDirectoryUser> TryGetAndValidateUserAsync(string userName, string password, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrEmpty(password))
+            return null;
+
         // Convert domain\user to user@domain
         if (userName.Contains('\\'))
         {

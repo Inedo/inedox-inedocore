@@ -93,6 +93,9 @@ public sealed class ADUserDirectory : UserDirectory
     }
     public override async Task<IUserDirectoryUser> TryGetAndValidateUserAsync(string userName, string password, CancellationToken cancellationToken)
     {
+        if (string.IsNullOrEmpty(password))
+            return null;
+
         if (userName.Contains('\\'))
         {
             userName = this.TryParseLoginUserName(userName);
