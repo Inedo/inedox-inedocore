@@ -160,6 +160,9 @@ public sealed partial class ADUserDirectoryV5 : UserDirectory
     public override IEnumerable<IUserDirectoryUser> GetGroupMembers(string groupName) => (this.TryGetGroup(groupName) as ActiveDirectoryV5Group)?.GetMembers()?.ToList() ?? [];
     public override IUserDirectoryUser TryGetAndValidateUser(string userName, string password)
     {
+        if (string.IsNullOrEmpty(password))
+            return null;
+
         // Convert domain\user to user@domain
         if (userName.Contains('\\'))
         {

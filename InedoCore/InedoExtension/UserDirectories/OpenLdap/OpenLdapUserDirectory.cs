@@ -156,6 +156,9 @@ public sealed partial class OpenLdapUserDirectory : UserDirectory
 
     public override IUserDirectoryUser TryGetAndValidateUser(string userName, string password)
     {
+        if (string.IsNullOrEmpty(password))
+            return null;
+
         // Convert domain\user to user@domain
         if (userName.Contains('\\'))
         {

@@ -175,6 +175,9 @@ public sealed class ADUserDirectoryV4 : UserDirectory
     }
     public override IUserDirectoryUser TryGetAndValidateUser(string userName, string password)
     {
+        if (string.IsNullOrEmpty(password))
+            return null;
+
         if (userName.Contains('\\'))
         {
             userName = this.TryParseLoginUserName(userName);
